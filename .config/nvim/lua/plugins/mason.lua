@@ -9,10 +9,8 @@ return {
           package_uninstalled = "✗",
         },
       },
-      registries = {
-        "github:mason-org/mason-registry",
-        "github:Crashdummyy/mason-registry",
-      },
+      -- Roslyn is not installed through Mason: easy-dotnet uses the `roslyn-language-server`
+      -- dotnet global tool. Update it with `dotnet-easydotnet roslyn update`.
     },
   },
 }
