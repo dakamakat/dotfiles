@@ -1,0 +1,7 @@
+// Used by lua/plugins/markdown.lua when linting and formatting markdown.
+{
+  "config": {
+    "MD013": false, // line length
+    "MD060": false // spacing inside table pipes
+  }
+}
