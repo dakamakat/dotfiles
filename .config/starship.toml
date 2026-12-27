@@ -1,0 +1,117 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Colours are ANSI names on purpose: they follow the terminal's own theme
+# (Tokyo Night in kitty, whatever ptyxis is set to).
+
+command_timeout = 1000
+
+format = """
+$username$hostname$directory$git_branch$git_commit$git_state$git_status$dotnet$nodejs$golang$rust$python${custom.azure}$fill$status$cmd_duration$jobs$battery$time
+$character"""
+
+[fill]
+symbol = ' '
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+vimcmd_symbol = '[❮](bold green)'
+
+# --- where am I -------------------------------------------------------------
+[directory]
+style = 'bold blue'
+truncation_length = 4
+truncate_to_repo = true
+read_only = ' 󰌾'
+
+# --- git --------------------------------------------------------------------
+[git_branch]
+symbol = "\ue0a0 "
+style = 'bold purple'
+format = '[$symbol$branch(:$remote_branch)]($style) '
+
+[git_commit]
+style = 'yellow'
+
+[git_status]
+format = '([$conflicted$staged$modified$renamed$deleted$untracked$stashed$ahead_behind]($style))'
+style = 'yellow'
+conflicted = '[✖$count ](bold red)'
+staged = '[+$count ](green)'
+modified = '[~$count ](yellow)'
+renamed = '[»$count ](yellow)'
+deleted = '[-$count ](red)'
+untracked = '[?$count ](white)'
+stashed = '[≡$count ](white)'
+ahead = '[⇡$count ](cyan)'
+behind = '[⇣$count ](red)'
+diverged = '[⇡$ahead_count⇣$behind_count ](bold red)'
+
+# --- toolchain, only shown inside a matching project -------------------------
+[dotnet]
+symbol = '󰪮 '
+style = 'cyan'
+format = '[$symbol($version )(\($tfm\) )]($style)'
+
+[nodejs]
+symbol = "\ue718 "
+style = 'green'
+format = '[$symbol($version )]($style)'
+
+[golang]
+symbol = "\ue627 "
+style = 'cyan'
+format = '[$symbol($version )]($style)'
+
+[rust]
+symbol = "\ue7a8 "
+style = 'red'
+format = '[$symbol($version )]($style)'
+
+[python]
+symbol = "\ue73c "
+style = 'yellow'
+format = '[$symbol($version )(\($virtualenv\) )]($style)'
+
+# --- Azure subscription that `az` would use from here -------------------------
+# The built-in azure module only knows ~/.azure. Here ~/Projects/Work/<name>/ uses
+# the ~/.azure-<name> profile if there is one, to match the ~/.local/bin/az wrapper.
+[custom.azure]
+description = 'Active Azure subscription in work projects'
+when = 'case "$PWD/" in "$HOME/Projects/Work/"*) exit 0 ;; esac; exit 1'
+command = '''
+name="${PWD#"$HOME/Projects/Work"}"; name="${name#/}"; name="${name%%/*}"
+dir="$HOME/.azure"
+[ -n "$name" ] && [ -d "$HOME/.azure-$name" ] && dir="$HOME/.azure-$name"
+jq -r '.subscriptions[] | select(.isDefault) | .name' "${AZURE_CONFIG_DIR:-$dir}/azureProfile.json"
+'''
+shell = ['sh']
+symbol = '󰠅 '
+style = 'blue'
+format = '[$symbol($output )]($style)'
+
+# --- right side ---------------------------------------------------------------
+[status]
+disabled = false
+symbol = '✘ '
+style = 'bold red'
+format = '[$symbol$status( $signal_name)]($style) '
+
+[cmd_duration]
+min_time = 2000
+style = 'yellow'
+format = '[󱎫 $duration]($style) '
+
+[jobs]
+symbol = '󰒓 '
+style = 'cyan'
+
+[[battery.display]]
+threshold = 25
+style = 'bold red'
+
+[time]
+disabled = false
+time_format = '%H:%M'
+style = 'white'
+format = '[$time]($style)'

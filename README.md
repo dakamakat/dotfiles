@@ -4,7 +4,8 @@ My Linux (Ubuntu / GNOME) setup.
 
 | Path | What |
 | --- | --- |
-| `.zshrc`, `.zshenv`, `.zprofile` | zsh + oh-my-zsh (`robbyrussell`, `git`, `zsh-syntax-highlighting`), zoxide, PATH for dotnet / cargo / npm |
+| `.zshrc`, `.zshenv`, `.zprofile` | zsh + oh-my-zsh (`git`, `fzf`, `zsh-autosuggestions`, `zsh-syntax-highlighting`), starship, zoxide, PATH for dotnet / cargo / npm |
+| `.config/starship.toml` | prompt: git state, toolchain versions, Azure subscription in work projects, exit code, duration, time |
 | `.bashrc`, `.profile` | bash + login shell environment |
 | `.gitconfig`, `.config/git/ignore` | git (LFS, Git Credential Manager), global ignore |
 | `.config/nvim` | Neovim, LazyVim-based (.NET / Roslyn, DAP, blink.cmp, projects picker, Claude Code) |
@@ -27,7 +28,8 @@ safe to re-run.
 
 ## Dependencies
 
-- zsh, [oh-my-zsh](https://ohmyz.sh/) (`zsh-syntax-highlighting` is cloned by `install.sh`)
+- zsh, [oh-my-zsh](https://ohmyz.sh/) (`zsh-syntax-highlighting` and `zsh-autosuggestions` are cloned by `install.sh`)
+- [starship](https://starship.rs/), [fzf](https://github.com/junegunn/fzf), [jq](https://jqlang.org/) (Azure part of the prompt)
 - [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [Neovim](https://neovim.io/) ≥ 0.11, git, a C compiler (treesitter), ripgrep, fd
 - a [Nerd Font](https://www.nerdfonts.com/): CaskaydiaMono / Cascadia Mono

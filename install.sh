@@ -11,7 +11,7 @@ BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 DRY=0
 [[ "${1:-}" == "-n" ]] && DRY=1
 
-# Single files in $HOME
+# Single files, relative to $HOME
 FILES=(
   .bashrc
   .profile
@@ -20,6 +20,7 @@ FILES=(
   .zprofile
   .gitconfig
   .ideavimrc
+  .config/starship.toml
 )
 
 # Whole directories under ~/.config (linked as a directory so tools that
@@ -54,15 +55,21 @@ link() {
 for f in "${FILES[@]}"; do link "$f"; done
 for d in "${CONFIG_DIRS[@]}"; do link ".config/$d"; done
 
-# oh-my-zsh + the external plugin .zshrc expects
+# oh-my-zsh + the external plugins .zshrc expects
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
   echo "note    oh-my-zsh not installed: https://ohmyz.sh/#install"
 else
-  plugin="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
-  if [[ ! -d "$plugin" ]]; then
-    echo "clone   zsh-syntax-highlighting"
-    run git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$plugin"
-  fi
+  for name in zsh-syntax-highlighting zsh-autosuggestions; do
+    plugin="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/$name"
+    if [[ ! -d "$plugin" ]]; then
+      echo "clone   $name"
+      run git clone --depth 1 "https://github.com/zsh-users/$name.git" "$plugin"
+    fi
+  done
+fi
+
+if ! command -v starship >/dev/null && [[ ! -x "$HOME/.local/bin/starship" ]]; then
+  echo "note    starship not installed: https://starship.rs/#quick-install"
 fi
 
 echo "done."
