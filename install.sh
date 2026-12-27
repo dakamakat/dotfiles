@@ -21,6 +21,7 @@ FILES=(
   .gitconfig
   .ideavimrc
   .config/starship.toml
+  .claude/statusline.sh
 )
 
 # Whole directories under ~/.config (linked as a directory so tools that

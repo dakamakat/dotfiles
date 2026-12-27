@@ -9,6 +9,10 @@ format = """
 $username$hostname$directory$git_branch$git_commit$git_state$git_status$dotnet$nodejs$golang$rust$python${custom.azure}$fill$status$cmd_duration$jobs$battery$time
 $character"""
 
+# Used by the Claude Code status line (~/.claude/statusline.sh)
+[profiles]
+claude = '$directory$git_branch$git_commit$git_state$git_status${custom.azure}'
+
 [fill]
 symbol = ' '
 
