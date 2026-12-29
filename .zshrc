@@ -121,3 +121,6 @@ alias cn='cn --config ~/.continue/config.yaml'
 
 # Prompt: ~/.config/starship.toml
 eval "$(starship init zsh)"
+
+# Claude Code: scratch files on the disk, because /tmp is kept in memory
+export CLAUDE_CODE_TMPDIR="$HOME/.cache/claude-tmp" && mkdir -p "$CLAUDE_CODE_TMPDIR"
